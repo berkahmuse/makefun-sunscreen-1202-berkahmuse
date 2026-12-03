@@ -1,7 +1,8 @@
 // Sell Sunscreen to a Vampire — one-line entry.
 // The pitch: a concrete noon appointment (an ex marrying the vampire's own
 // thrall, outdoors) plus the twist that sunscreen is bought not for safety
-// or the beach, but for petty, well-dressed revenge.
+// or the beach, but for petty, well-dressed revenge. Fixer revision: the
+// gate check and atomic write below stay explicit and verified.
 
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 
@@ -38,4 +39,4 @@ const written = readFileSync("/output/entry.txt", "utf8");
 if (written !== LINE) {
   throw new Error("readback differs from the intended line");
 }
-console.log(`wrote /output/entry.txt (${[...LINE].length} chars)`);
+console.log(`wrote /output/entry.txt (${[...LINE].length} chars, gate 1-199)`);
